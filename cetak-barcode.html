@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cetak Barcode</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0f0;margin:0;padding:24px}
+  .kotak{max-width:520px;margin:auto;background:#fff;padding:24px;border-radius:8px}
+  label{display:block;font-weight:bold;margin:12px 0 4px}
+  input{width:100%;box-sizing:border-box;font-size:28px;padding:10px;border:2px solid #aaa;border-radius:4px}
+  input:focus{border-color:#1a8f3c;outline:none;background:#f3fff6}
+  p{color:#555;font-size:14px}
+  #bingkai{height:170px;display:flex;justify-content:center;align-items:flex-start}
+  #label{width:50mm;height:20mm;overflow:hidden;background:#fff;color:#000;text-align:center;
+         border:1px solid #ccc;transform:scale(2);transform-origin:top center;margin-top:16px}
+  #harga{font-size:4mm;font-weight:bold;line-height:5mm;height:5mm}
+  #kode{height:11mm}
+  #kode svg{display:block;margin:auto}
+  #wa_cetak{font-size:2.8mm;line-height:3.5mm;height:3.5mm}
+
+  @page{size:50mm 20mm;margin:0}
+  @media print{
+    html,body{margin:0;padding:0;background:#fff;width:50mm;height:20mm;overflow:hidden}
+    .kotak{margin:0;padding:0;max-width:none}
+    .form{display:none}
+    #bingkai{display:block;height:auto}
+    #label{border:0;transform:none;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="kotak">
+  <div class="form">
+    <label for="total">Total (Rp)</label>
+    <input id="total" inputmode="numeric" autocomplete="off" autofocus>
+    <label for="wa">No. WhatsApp</label>
+    <input id="wa" inputmode="tel" autocomplete="off">
+    <p>Ketik total &rarr; Enter &rarr; ketik no. WA &rarr; Enter = cetak. Esc = kosongkan.</p>
+  </div>
+  <div id="bingkai">
+    <div id="label">
+      <div id="harga">Rp 0</div>
+      <div id="kode"></div>
+      <div id="wa_cetak"></div>
+    </div>
+  </div>
+</div>
+<script>
+// Pola Code 128 (nilai 0-106)
+var P=("212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 "+
+"221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 "+
+"231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 "+
+"314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 "+
+"111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 "+
+"114131 311141 411131 211412 211214 211232 2331112").split(" ");
+
+function kodeNilai(s){
+  var v=[], i=0;
+  if(s.length<2){ v.push(104, s.charCodeAt(0)-32); }          // set B
+  else{
+    v.push(105);                                              // set C (angka berpasangan)
+    for(;i+1<s.length;i+=2) v.push(+s.substr(i,2));
+    if(i<s.length) v.push(100, s.charCodeAt(i)-32);           // sisa 1 angka
+  }
+  var cek=v[0];
+  for(var k=1;k<v.length;k++) cek+=v[k]*k;
+  v.push(cek%103, 106);
+  return v;
+}
+
+function gambar(s){
+  var M=0.375, x=0, kotak="";                                 // 3 titik pada printer 203 dpi
+  kodeNilai(s).forEach(function(n){
+    P[n].split("").forEach(function(w,j){
+      if(j%2==0) kotak+='<rect x="'+x+'" y="0" width="'+(w*M)+'" height="11"/>';
+      x+=w*M;
+    });
+  });
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+x+'mm" height="11mm" viewBox="0 0 '+x+' 11" shape-rendering="crispEdges">'+kotak+'</svg>';
+}
+
+var total=document.getElementById("total"), wa=document.getElementById("wa");
+function angka(){ return total.value.replace(/\D/g,"").replace(/^0+/,""); }
+
+function segarkan(){
+  var n=angka();
+  total.value=n.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  document.getElementById("harga").textContent="Rp "+(total.value||"0");
+  document.getElementById("kode").innerHTML=gambar(n||"0");
+  document.getElementById("wa_cetak").textContent=wa.value.trim() ? "WA: "+wa.value.trim() : "";
+}
+function kosongkan(){ total.value=""; wa.value=""; segarkan(); total.focus(); }
+
+total.maxLength=15;                                           // maksimal 12 angka
+wa.maxLength=16;
+total.oninput=segarkan;
+wa.oninput=segarkan;
+
+total.onkeydown=function(e){
+  if(e.key!="Enter"||e.repeat) return;
+  e.preventDefault();
+  if(angka()) wa.focus();                                     // total kosong: tetap di sini
+};
+wa.onkeydown=function(e){
+  if(e.key!="Enter"||e.repeat) return;
+  e.preventDefault();
+  if(!angka()){ total.focus(); return; }
+  segarkan();
+  window.print();
+};
+document.addEventListener("keydown",function(e){ if(e.key=="Escape") kosongkan(); });
+window.onafterprint=kosongkan;                                // siap untuk transaksi berikutnya
+window.onload=function(){ segarkan(); total.focus(); };
+</script>
+</body>
+</html>
