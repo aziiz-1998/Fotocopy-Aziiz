@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Cetak A3 - Epson L15160</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;font:14px system-ui,sans-serif;background:#f3f4f6;color:#111}
+header{padding:10px 14px;background:#fff;border-bottom:1px solid #ddd;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{padding:8px 14px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}
+button#print{background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+#info{padding:8px 14px;background:#fef3c7}
+#list{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px}
+#list button{margin:6px 0}
+#list button.on{border:2px solid #1d4ed8}
+main{flex:1;position:relative;margin:10px 14px;border:2px dashed #999;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center}
+main.over{background:#dbeafe;border-color:#1d4ed8}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+body.drag iframe{pointer-events:none;opacity:.3}
+</style></head><body>
+<header>
+  <b>Cetak A3 &middot; Epson L15160</b>
+  <button id="pick">Pilih PDF</button>
+  <button id="print" disabled>CETAK</button>
+  <button id="clear" disabled>Kosongkan</button>
+  <input id="file" type="file" accept="application/pdf" multiple hidden>
+</header>
+<div id="info">Di dialog cetak pilih: <b>EPSON L15160</b> &middot; Kertas <b>A3</b> &middot; Sumber kertas <b>tray A3</b> &middot; Skala <b>100% / Actual size</b></div>
+<div id="list"></div>
+<main id="drop"><div id="hint"><h2>Tarik PDF ke sini</h2>atau salin file (Ctrl+C) lalu tempel di sini (Ctrl+V)</div></main>
+<script>
+const $ = id => document.getElementById(id);
+let files = [], url = null, frame = null;
+
+function add(list) {
+  const pdf = [...list].filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+  if (!pdf.length) return alert('Tidak ada file PDF.');
+  const first = files.length;
+  files.push(...pdf);
+  show(first);
+}
+// Hanya satu PDF yang dibuka sekaligus supaya hemat RAM
+function show(i) {
+  close();
+  url = URL.createObjectURL(files[i]);
+  frame = document.createElement('iframe');
+  frame.src = url;
+  $('drop').append(frame);
+  $('hint').hidden = true;
+  $('print').disabled = $('clear').disabled = false;
+  $('list').replaceChildren(...files.map((f, n) => {
+    const b = document.createElement('button');
+    b.textContent = f.name;
+    b.className = n === i ? 'on' : '';
+    b.onclick = () => show(n);
+    return b;
+  }));
+}
+function close() {
+  if (frame) frame.remove();
+  if (url) URL.revokeObjectURL(url);
+  frame = url = null;
+}
+$('print').onclick = () => {
+  try { frame.contentWindow.focus(); frame.contentWindow.print(); }
+  catch (e) { alert('Klik ikon printer di pojok kanan atas tampilan PDF.'); }
+};
+$('clear').onclick = () => {
+  close(); files = []; $('list').replaceChildren();
+  $('hint').hidden = false; $('file').value = '';
+  $('print').disabled = $('clear').disabled = true;
+};
+$('pick').onclick = () => $('file').click();
+$('file').onchange = e => add(e.target.files);
+addEventListener('paste', e => {
+  e.preventDefault();
+  if (e.clipboardData.files.length) add(e.clipboardData.files);
+  else alert('File tidak terbaca dari clipboard. Tarik file ke halaman ini.');
+});
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); $('drop').classList.add('over'); });
+const end = () => { document.body.classList.remove('drag'); $('drop').classList.remove('over'); };
+addEventListener('dragleave', e => { if (!e.relatedTarget) end(); });
+addEventListener('drop', e => { e.preventDefault(); end(); add(e.dataTransfer.files); });
+addEventListener('dragenter', e => { e.preventDefault(); document.body.classList.add('drag'); });
+</script></body></html>
