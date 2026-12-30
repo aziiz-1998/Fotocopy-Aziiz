@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Photo Pas Pro — Tata Letak Cetak A4</title>
+<meta name="description" content="Tool profesional untuk menata foto di kertas A4 dengan ukuran presisi dalam cm, crop rasio pas foto hingga 8R, kolase otomatis, KTP bolak-balik, dan ekspor PDF/JPG 300 DPI siap cetak.">
+<link rel="stylesheet" href="photo-pas.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>Photo Pas</h1>
+        
+      </div>
+    </div>
+    <div class="bar-actions">
+      <label class="btn" for="file" title="Tambah foto atau file PDF">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Foto</span>
+      </label>
+      <input id="file" class="sr" type="file" accept="image/*,application/pdf,.pdf" multiple>
+      <button id="btnPrint" class="btn go" type="button" hidden title="Cetak langsung ke kertas A4">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="hide-xs">Print A4</span>
+      </button>
+      <button id="btnExport" class="btn primary" type="button" title="Simpan sebagai PDF atau JPG 300 DPI">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Simpan</span>
+      </button>
+      <button class="icon-btn" id="btnTheme" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="menu-wrap">
+        <button class="btn" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="toolMenu" title="Alat lain">
+          <span class="hide-xs">Alat</span><span class="chev" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="tool-menu" id="toolMenu" hidden>
+          <a href="CetakA3.html" target="_blank" rel="noopener">Cetak A3 <span aria-hidden="true">&#8599;</span></a>
+          <a href="cetak-barcode.html" target="_blank" rel="noopener">Cetak Barcode <span aria-hidden="true">&#8599;</span></a>
+          <a href="https://www.mediafire.com/file/rjtewu2n1ebavwj/CreateZy.exe/file" target="_blank" rel="noopener">Cetak Poster <span aria-hidden="true">&#8599;</span></a>
+          <div class="menu-sep"></div>
+          <button type="button" class="menu-item" id="btnClearAll" style="color:var(--danger)">Kosongkan Lembar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ktp-bg" id="ktpBg" hidden>
+  <div class="ktp" role="dialog" aria-modal="true" aria-labelledby="ktpH">
+    <h2 id="ktpH">KTP Bolak-Balik (8,5 &times; 5,4 cm)</h2>
+    <div class="ktp-slots">
+      <div class="ktp-slot">
+        <label class="ktp-box" for="ktpF0" id="ktpB0"><span>+ Depan</span></label>
+        <input id="ktpF0" class="sr" type="file" accept="image/*">
+        <button type="button" class="btn sm" id="ktpR0" disabled>Putar 90&deg;</button>
+      </div>
+      <div class="ktp-slot">
+        <label class="ktp-box" for="ktpF1" id="ktpB1"><span>+ Belakang (opsional)</span></label>
+        <input id="ktpF1" class="sr" type="file" accept="image/*">
+        <button type="button" class="btn sm" id="ktpR1" disabled>Putar 90&deg;</button>
+        <button type="button" class="btn sm" id="ktpX1" disabled>Kosongkan belakang</button>
+      </div>
+    </div>
+    <div class="ktp-row">
+      <span class="lbl">Jumlah KTP</span>
+      <button type="button" class="btn sm" id="ktpMin" aria-label="Kurangi">&minus;</button>
+      <input id="ktpN" type="number" min="1" max="10" value="1" inputmode="numeric">
+      <button type="button" class="btn sm" id="ktpPlus" aria-label="Tambah">+</button>
+    </div>
+    <div class="chips" id="ktpMode">
+      <button type="button" class="chip" data-km="one" aria-pressed="true">1 KTP / halaman (tengah)</button>
+      <button type="button" class="chip" data-km="duplex" aria-pressed="false">Hemat, 10 / sisi (pojok)</button>
+    </div>
+    <div class="ktp-row" id="ktpEdgeRow">
+      <span class="lbl">Jarak tepi</span>
+      <div class="chips" id="ktpEdge">
+        <button type="button" class="chip" data-ke="0.2" aria-pressed="false">0,2 cm</button>
+        <button type="button" class="chip" data-ke="0.4" aria-pressed="true">0,4 cm</button>
+        <button type="button" class="chip" data-ke="0.5" aria-pressed="false">0,5 cm</button>
+      </div>
+    </div>
+    <div class="ktp-row" id="ktpOffRow">
+      <span class="lbl">Geser belakang (mm)</span>
+      <label class="note">Kiri(&minus;)/kanan(+) <input id="ktpDX" type="number" min="-10" max="10" step="0.5" value="0" inputmode="decimal"></label>
+      <label class="note">Atas(&minus;)/bawah(+) <input id="ktpDY" type="number" min="-10" max="10" step="0.5" value="0" inputmode="decimal"></label>
+    </div>
+    <p class="note" id="ktpInfo"></p>
+    <div class="ktp-act">
+      <button type="button" class="btn" id="ktpCancel">Batal</button>
+      <button type="button" class="btn primary" id="ktpOk" disabled>Buat Lembar KTP</button>
+    </div>
+  </div>
+</div>
+
+<div class="ktp-bg" id="polBg" hidden>
+  <div class="ktp" role="dialog" aria-modal="true" aria-labelledby="polH">
+    <h2 id="polH">Polaroid Cepat</h2>
+    <div class="ktp-row">
+      <label class="btn primary" for="polFile" style="width:100%">+ Pilih Foto Polaroid</label>
+      <input id="polFile" class="sr" type="file" accept="image/*" multiple>
+    </div>
+    <p class="note" id="polCount">Belum ada foto dipilih.</p>
+    <p class="lbl">Pilih Ukuran Cepat</p>
+    <div class="chips" id="polChips">
+      <button type="button" class="chip" data-pw="5.5" data-ph="8.5" aria-pressed="false">Mini (5,5×8,5)</button>
+      <button type="button" class="chip" data-pw="6.4" data-ph="8.9" aria-pressed="true">2R (6,4×8,9)</button>
+      <button type="button" class="chip" data-pw="8.9" data-ph="12.7" aria-pressed="false">3R (8,9×12,7)</button>
+      <button type="button" class="chip" data-pw="10.2" data-ph="15.2" aria-pressed="false">4R (10,2×15,2)</button>
+      <button type="button" class="chip" data-pw="12.7" data-ph="17.8" aria-pressed="false">5R (12,7×17,8)</button>
+    </div>
+    <div class="ktp-row">
+      <label class="note">Lebar (cm) <input id="polW" type="number" step="0.1" min="2" max="20" value="6.4" inputmode="decimal"></label>
+      <label class="note">Tinggi (cm) <input id="polH" type="number" step="0.1" min="2" max="28" value="8.9" inputmode="decimal"></label>
+    </div>
+    <div class="ktp-row">
+      <label class="note">Tepi atas/samping (cm) <input id="polPad" type="number" step="0.05" min="0.1" max="3" value="0.4" inputmode="decimal"></label>
+      <label class="note">Tepi bawah (cm) <input id="polBot" type="number" step="0.1" min="0.4" max="6" value="1.6" inputmode="decimal"></label>
+    </div>
+    <div class="ktp-row">
+      <label class="note">Teks bawah (opsional) <input id="polText" type="text" placeholder="Contoh: Kenangan 2026" style="width:180px;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:inherit"></label>
+    </div>
+    <div class="ktp-act">
+      <button type="button" class="btn" id="polCancel">Batal</button>
+      <button type="button" class="btn primary" id="polOk" disabled>Tambahkan ke Kertas</button>
+    </div>
+  </div>
+</div>
+
+<main class="layout">
+  <section class="stage-wrap wrap" id="stageWrap">
+    <div class="stage-toolbar">
+      <div class="status-pill" id="statusPill">0 foto &bull; 1 halaman A4</div>
+      <div class="zoom-ctrl" aria-label="Zoom kertas">
+        <button type="button" id="btnZoomOut" title="Perkecil tampilan">&minus;</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button type="button" id="btnZoomIn" title="Perbesar tampilan">+</button>
+        <button type="button" id="btnZoomReset" title="Reset zoom" style="width:auto;padding:0 7px;font-size:11px;font-weight:600;border-radius:999px">Pas</button>
+      </div>
+    </div>
+    <div class="holder" id="holder">
+      <div class="stage-scaler" id="stageScaler">
+        <div class="stage" id="stage" aria-label="Kertas A4" tabindex="-1"></div>
+      </div>
+    </div>
+    <p class="pageinfo" id="pageInfo"></p>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Pengaturan foto">
+    <div class="quick wrap">
+      <div class="q-grid">
+        <button class="btn primary" id="btnArrange" type="button">Susun Otomatis</button>
+        <button class="btn" id="btnFitOne" type="button">1 Foto / Halaman</button>
+        <button class="btn" id="btnEqualTop" type="button">Samakan Ukuran</button>
+        <button class="btn" id="btnKtp" type="button" title="Cetak KTP depan dan belakang 8,5 x 5,4 cm">KTP Bolak-Balik</button>
+        <button class="btn" id="btnPol" type="button" style="grid-column:1/-1" title="Buat bingkai Polaroid cepat dengan pilihan ukuran 2R, 3R, atau custom">Polaroid Cepat</button>
+      </div>
+      <div class="q2row">
+        <span class="q2l">Kolase 1 lbr</span>
+        <button class="btn" id="btnColAuto" type="button" title="Pilih portrait atau landscape paling pas">Otomatis</button>
+        <button class="btn" id="btnColPort" type="button">Portrait</button>
+        <button class="btn" id="btnColLand" type="button">Landscape</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-foto" data-tab="foto" aria-selected="true">Foto</button>
+      <button class="tab" role="tab" id="tab-ukuran" data-tab="ukuran" aria-selected="false">Ukuran</button>
+      <button class="tab" role="tab" id="tab-spasi" data-tab="spasi" aria-selected="false">Spasi</button>
+      <button class="tab" role="tab" id="tab-atur" data-tab="atur" aria-selected="false">Atur</button>
+      <button class="tab" role="tab" id="tab-stroke" data-tab="stroke" aria-selected="false">Stroke</button>
+    </div>
+    <div class="panes">
+      <div class="pane wrap" id="pane-foto" role="tabpanel" data-title="Daftar Foto">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="row">
+          <button class="btn" id="btnCrop" type="button">Crop</button>
+          <button class="btn" id="btnDup" type="button">Duplikat</button>
+          <button class="btn danger" id="btnDel" type="button">Hapus</button>
+        </div>
+        <div class="row">
+          <button class="btn sm" id="btnSelAll" type="button">Pilih Semua</button>
+          <button class="btn sm" id="btnUndo" type="button">Urungkan</button>
+        </div>
+      </div>
+
+      <div class="pane wrap" id="pane-ukuran" role="tabpanel" data-title="Ukuran Foto (cm)" hidden>
+        <div class="grid2" id="sizeFields"></div>
+        <p class="lbl">Ukuran cepat</p>
+        <div class="chips" id="sizeChips"></div>
+        <div class="row"><button class="btn primary sm" id="btnSwap" type="button" title="Tukar ukuran lebar dan tinggi foto terpilih">&#8644; Tukar Lebar &amp; Tinggi</button></div>
+      </div>
+
+      <div class="pane wrap" id="pane-spasi" role="tabpanel" data-title="Spasi Sekeliling (cm)" hidden>
+        <div class="grid2" id="spaceFields"></div>
+        <div class="row"><button class="btn sm" id="btnSpaceAll" type="button">Terapkan ke semua foto</button></div>
+      </div>
+
+      <div class="pane wrap" id="pane-atur" role="tabpanel" data-title="Susun &amp; Posisi" hidden>
+        <div class="grid2" id="arrangeFields"></div>
+        <div class="row"><button class="btn sm" id="btnEqual" type="button">Samakan Ukuran dgn Foto Terpilih</button></div>
+        <div class="pane-card">
+          <p class="lbl">Pengaturan Kolase</p>
+          <div class="st"><span class="note">Foto per lembar</span><div class="chips" id="colPer"><button type="button" class="chip" data-cp="0" aria-pressed="true">Semua</button><button type="button" class="chip" data-cp="2" aria-pressed="false">2</button><button type="button" class="chip" data-cp="4" aria-pressed="false">4</button><button type="button" class="chip" data-cp="6" aria-pressed="false">6</button><button type="button" class="chip" data-cp="9" aria-pressed="false">9</button></div></div>
+          <div class="st"><span class="note">Jarak antar foto</span><div class="chips" id="colGap"><button type="button" class="chip" data-cg="0" aria-pressed="false">0</button><button type="button" class="chip" data-cg="0.2" aria-pressed="true">0,2 cm</button><button type="button" class="chip" data-cg="0.5" aria-pressed="false">0,5 cm</button><button type="button" class="chip" data-cg="1" aria-pressed="false">1 cm</button></div></div>
+          <div class="st"><span class="note">Gaya isi</span><div class="chips" id="fitStyle"><button type="button" class="chip" data-fs="contain" aria-pressed="true">Muat utuh</button><button type="button" class="chip" data-fs="cover" aria-pressed="false">Isi penuh (potong)</button></div></div>
+        </div>
+        <div class="pane-card">
+          <p class="lbl">A4 Penuh (1 foto / halaman)</p>
+          <div class="row"><button class="btn sm" id="btnFullAuto" type="button">Otomatis</button><button class="btn sm" id="btnFullPort" type="button">Portrait</button><button class="btn sm" id="btnFullLand" type="button">Landscape</button></div>
+        </div>
+        <div class="pane-card">
+          <p class="lbl">Geser &amp; Putar Foto Terpilih</p>
+          <div class="pad" id="posPad">
+            <button type="button" class="btn" data-mv="-1,0" aria-label="Geser ke kiri">&#9664;</button>
+            <button type="button" class="btn" data-mv="0,-1" aria-label="Geser ke atas">&#9650;</button>
+            <button type="button" class="btn" data-mv="0,1" aria-label="Geser ke bawah">&#9660;</button>
+            <button type="button" class="btn" data-mv="1,0" aria-label="Geser ke kanan">&#9654;</button>
+          </div>
+          <div class="pad" id="posSteps"></div>
+          <div class="row">
+            <button class="btn sm" id="btnRotL" type="button">&#8634; 90&deg;</button>
+            <button class="btn sm" id="btnRotR" type="button">&#8635; 90&deg;</button>
+            <button type="button" class="btn sm" id="btnRot0">Lurus</button>
+          </div>
+        </div>
+        <p class="lbl">Posisi Manual (cm)</p>
+        <div class="grid2" id="posFields"></div>
+      </div>
+
+      <div class="pane wrap" id="pane-stroke" role="tabpanel" data-title="Stroke (Garis Tepi)" hidden>
+        <div class="grid2" id="strokeFields"></div>
+        <div class="st">
+          <label class="lbl" for="skColor">Warna Garis</label>
+          <input id="skColor" type="color" value="#000000" style="width:100%;height:38px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);padding:2px;cursor:pointer">
+        </div>
+        <p class="lbl">Posisi Garis</p>
+        <div class="chips" id="skPos"><button type="button" class="chip" data-skp="in" aria-pressed="true">Dalam</button><button type="button" class="chip" data-skp="out" aria-pressed="false">Luar</button></div>
+        <p class="lbl">Tebal Cepat (cm)</p>
+        <div class="chips" id="skQuick"><button type="button" class="chip" data-skw="0.05">0,05</button><button type="button" class="chip" data-skw="0.1">0,1</button><button type="button" class="chip" data-skw="0.2">0,2</button><button type="button" class="chip" data-skw="0.3">0,3</button><button type="button" class="chip" data-skw="0.5">0,5</button></div>
+        <div class="row">
+          <button class="btn sm" id="btnSkAll" type="button">Terapkan ke semua</button>
+          <button class="btn sm danger" id="btnSkOff" type="button">Hapus stroke</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Crop Overlay -->
+<div class="ov" id="cropOv" hidden role="dialog" aria-label="Crop foto">
+  <div class="ov-bar wrap">
+    <button class="btn" id="cropCancel" type="button">Batal</button>
+    <strong>Crop Foto</strong>
+    <button class="btn primary" id="cropApply" type="button">Terapkan</button>
+  </div>
+  <div class="crop-chips wrap" id="cropChips"></div>
+  <div class="crop-area" id="cropArea"><canvas id="cropCv"></canvas></div>
+  <div class="pad-wrap wrap">
+    <div class="pad" id="cropPad">
+      <button type="button" class="btn" data-mv="-1,0" aria-label="Geser ke kiri">&#9664;</button>
+      <button type="button" class="btn" data-mv="0,-1" aria-label="Geser ke atas">&#9650;</button>
+      <button type="button" class="btn" data-mv="0,1" aria-label="Geser ke bawah">&#9660;</button>
+      <button type="button" class="btn" data-mv="1,0" aria-label="Geser ke kanan">&#9654;</button>
+      <span class="sep"></span>
+      <button type="button" class="btn" data-zoom="-1" aria-label="Perkecil kotak crop">&minus;</button>
+      <button type="button" class="btn" data-zoom="1" aria-label="Perbesar kotak crop">+</button>
+      <span class="sep"></span>
+      <button type="button" class="btn" id="cropRotL" aria-label="Putar kiri 90 derajat">&#8634;</button>
+      <button type="button" class="btn" id="cropRotR" aria-label="Putar kanan 90 derajat">&#8635;</button>
+    </div>
+    <div class="pad" style="gap:8px">
+      <span class="note" style="min-width:44px;text-align:right">Putar:</span>
+      <input type="range" id="cropAngle" min="-180" max="180" step="0.5" value="0" style="width:160px;accent-color:var(--accent)">
+      <span class="note" id="cropAngleVal" style="min-width:44px;font-weight:600;color:var(--fg)">0&deg;</span>
+      <button type="button" class="chip" id="cropAngleReset">Reset</button>
+    </div>
+    <div class="pad" style="gap:6px">
+      <span class="note">Ukuran hasil (cm):</span>
+      <label class="note" style="display:inline-flex;align-items:center;gap:4px">L
+        <input type="number" id="cropWcm" min="0.5" max="21" step="0.1" inputmode="decimal" style="width:60px;min-height:30px;padding:2px 6px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--fg);text-align:center;font-weight:600">
+      </label>
+      <span class="note">&times;</span>
+      <label class="note" style="display:inline-flex;align-items:center;gap:4px">T
+        <input type="number" id="cropHcm" min="0.5" max="29.7" step="0.1" inputmode="decimal" style="width:60px;min-height:30px;padding:2px 6px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--fg);text-align:center;font-weight:600">
+      </label>
+      <span class="note">cm</span>
+      <button type="button" class="chip" id="cropApplyCm">Terapkan cm</button>
+    </div>
+    <div class="pad" id="cropSteps"></div>
+  </div>
+  <div class="ov-foot wrap" id="cropInfo"></div>
+</div>
+
+<!-- Export Result Overlay -->
+<div class="ov" id="resOv" hidden role="dialog" aria-label="Hasil siap cetak">
+  <div class="ov-bar wrap">
+    <strong id="resTitle">Hasil Siap Cetak (300 DPI)</strong>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <label class="note" style="display:inline-flex;align-items:center;gap:4px">DPI:
+        <select id="exportDpi" style="min-height:32px;padding:2px 6px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--fg);font-weight:600">
+          <option value="150">150 DPI</option>
+          <option value="200">200 DPI</option>
+          <option value="300" selected>300 DPI</option>
+          <option value="400">400 DPI</option>
+          <option value="600">600 DPI</option>
+        </select>
+      </label>
+      <button class="btn" id="resClose" type="button">Tutup</button>
+    </div>
+  </div>
+  <div class="res-body wrap" id="resBody"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="dist/photo-pas.js"></script>
+</body>
+</html>
