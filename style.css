@@ -609,6 +609,23 @@ td:last-child, th:last-child { text-align: right; color: var(--gold-bright); fon
 body{--bb:rotate(0deg)}body.iso{--bb:rotate(-45deg) scaleY(1.556)}
 .pawn canvas{position:absolute;width:400%;height:auto;aspect-ratio:1;left:-150%;bottom:-100%;pointer-events:none}.pawn canvas.aura-b{z-index:-1}
 .iso #view{background:radial-gradient(ellipse at 50% 55%,#2a93a6,#0b3a52 70%,#061f30)}
+/* Laut tropis: latar 3D peta klasik */
+#laut{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.iso.laut #laut{display:block}
+.iso.laut #view{background:#35c4c2}
+#laut svg{position:absolute;display:block;width:100%;height:100%}
+#laut .awan{position:absolute;aspect-ratio:2/1;animation:awan 46s ease-in-out infinite alternate}
+#laut .riak{animation:riak 7s ease-in-out infinite alternate}
+#laut .perahu{position:absolute;aspect-ratio:3/2;animation:ayun 4.5s ease-in-out infinite alternate}
+@keyframes awan{from{transform:translateX(-12%)}to{transform:translateX(30%)}}
+@keyframes riak{from{transform:translateX(-9px);opacity:.45}to{transform:translateX(9px);opacity:.9}}
+@keyframes ayun{from{transform:translateY(-4%) rotate(-2.5deg)}to{transform:translateY(4%) rotate(2.5deg)}}
+@media(prefers-reduced-motion:reduce){#laut *{animation:none!important}}
+#laut .islet{display:none;position:absolute;aspect-ratio:3/2}
+#laut .islet i{position:absolute;left:41%;top:12%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#e8ecec,rgba(190,200,205,0) 70%);opacity:0;animation:asap 7.8s ease-out infinite}
+@keyframes asap{0%{transform:translate(0,20%) scale(.6);opacity:0}20%{opacity:.85}100%{transform:translate(90%,-170%) scale(2.2);opacity:0}}
+.vulkan #laut .islet{display:block}.vulkan #laut .kuno,.vulkan #laut .awan{display:none}
+.vulkan #laut #ltG stop:nth-child(1){stop-color:#5fd8c6}.vulkan #laut #ltG stop:nth-child(2){stop-color:#1fa3a6}.vulkan #laut #ltG stop:nth-child(3){stop-color:#0c5f78}
 .iso #iso{transform:translateY(-1%) scale(.68) scaleY(.643) rotate(45deg)}
 .iso #board{box-shadow:1px 1px 0 #c8902a,2px 2px 0 #c8902a,3px 3px 0 #c8902a,4px 4px 0 #c8902a,5px 5px 0 #8a5a1c,6px 6px 0 #8a5a1c,7px 7px 0 #8a5a1c,8px 8px 0 #8a5a1c,9px 9px 0 #8a5a1c,10px 10px 0 #5a3a12,11px 11px 0 #5a3a12,12px 12px 0 #5a3a12,13px 13px 0 #5a3a12,14px 14px 0 #5a3a12,15px 15px 0 #3f280b,16px 16px 0 #3f280b,17px 17px 0 #3f280b,18px 18px 0 #3f280b}
 .iso #board.api{box-shadow:1px 1px 0 #efd596,2px 2px 0 #efd596,3px 3px 0 #efd596,4px 4px 0 #efd596,5px 5px 0 #9a6a3c,6px 6px 0 #9a6a3c,7px 7px 0 #9a6a3c,8px 8px 0 #9a6a3c,9px 9px 0 #9a6a3c,10px 10px 0 #6b4526,11px 11px 0 #6b4526,12px 12px 0 #6b4526,13px 13px 0 #6b4526,14px 14px 0 #6b4526,15px 15px 0 #3f2716,16px 16px 0 #3f2716,17px 17px 0 #3f2716,18px 18px 0 #3f2716}
@@ -667,3 +684,65 @@ body{--bb:rotate(0deg)}body.iso{--bb:rotate(-45deg) scaleY(1.556)}
 #bar #jn-coin-btn i{display:none}
 #bar #jn-dock-panel{position:absolute;right:0;bottom:calc(100% + 6px);z-index:60;max-width:260px}
 .kode{font:400 40px/1.2 Shrikhand,serif;color:#ffd166;text-align:center;letter-spacing:.12em;user-select:all;margin:4px 0}
+
+#menu{background:linear-gradient(rgba(30,13,4,.42),rgba(30,13,4,.42)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%2335190a%22/%3E%3Cg%20transform%3D%22translate%2848%2048%29%20rotate%2845%29%22%3E%3Cpath%20d%3D%22M5%200C14-17%2036-19%2044%200C36%2019%2014%2017%205%200Z%22%20fill%3D%22%237a431c%22%20stroke%3D%22%23d9a75a%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M13%200C19-8%2031-9%2037%200C31%209%2019%208%2013%200Z%22%20fill%3D%22%234a260f%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.1%22/%3E%3Cpath%20d%3D%22M17%200H33%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%221.5%203%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2048%29%20rotate%28135%29%22%3E%3Cpath%20d%3D%22M5%200C14-17%2036-19%2044%200C36%2019%2014%2017%205%200Z%22%20fill%3D%22%237a431c%22%20stroke%3D%22%23d9a75a%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M13%200C19-8%2031-9%2037%200C31%209%2019%208%2013%200Z%22%20fill%3D%22%234a260f%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.1%22/%3E%3Cpath%20d%3D%22M17%200H33%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%221.5%203%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2048%29%20rotate%28225%29%22%3E%3Cpath%20d%3D%22M5%200C14-17%2036-19%2044%200C36%2019%2014%2017%205%200Z%22%20fill%3D%22%237a431c%22%20stroke%3D%22%23d9a75a%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M13%200C19-8%2031-9%2037%200C31%209%2019%208%2013%200Z%22%20fill%3D%22%234a260f%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.1%22/%3E%3Cpath%20d%3D%22M17%200H33%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%221.5%203%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2048%29%20rotate%28315%29%22%3E%3Cpath%20d%3D%22M5%200C14-17%2036-19%2044%200C36%2019%2014%2017%205%200Z%22%20fill%3D%22%237a431c%22%20stroke%3D%22%23d9a75a%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22M13%200C19-8%2031-9%2037%200C31%209%2019%208%2013%200Z%22%20fill%3D%22%234a260f%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.1%22/%3E%3Cpath%20d%3D%22M17%200H33%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%221.5%203%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%22-9%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%280%2048%200%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%22-9%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%2890%2048%200%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%22-9%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28180%2048%200%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%22-9%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28270%2048%200%29%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%220%22%20r%3D%224%22%20fill%3D%22%233a1d0b%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%220%22%20r%3D%221.8%22%20fill%3D%22%23f0d9a6%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%280%200%2048%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%2890%200%2048%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28180%200%2048%29%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28270%200%2048%29%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2248%22%20r%3D%224%22%20fill%3D%22%233a1d0b%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2248%22%20r%3D%221.8%22%20fill%3D%22%23f0d9a6%22/%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%280%2096%2048%29%22/%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%2890%2096%2048%29%22/%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28180%2096%2048%29%22/%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2239%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28270%2096%2048%29%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2248%22%20r%3D%224%22%20fill%3D%22%233a1d0b%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2248%22%20r%3D%221.8%22%20fill%3D%22%23f0d9a6%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2287%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%280%2048%2096%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2287%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%2890%2048%2096%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2287%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28180%2048%2096%29%22/%3E%3Cellipse%20cx%3D%2248%22%20cy%3D%2287%22%20rx%3D%224%22%20ry%3D%228%22%20fill%3D%22%23d9a75a%22%20transform%3D%22rotate%28270%2048%2096%29%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2296%22%20r%3D%224%22%20fill%3D%22%233a1d0b%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2296%22%20r%3D%221.8%22%20fill%3D%22%23f0d9a6%22/%3E%3Cpath%20d%3D%22M48%2041L55%2048L48%2055L41%2048Z%22%20fill%3D%22%23f0d9a6%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%222.2%22%20fill%3D%22%237a431c%22/%3E%3C/svg%3E") 0 0/auto,#35190a!important;background-attachment:scroll!important}html:has(#menu:not([hidden])),body:has(#menu:not([hidden])){background:#35190a!important}#menu .pane{background:rgba(52,25,9,.95)!important;border:2px solid #d9a75a!important}#menu button.b2,#menu .pane button:not(.b2):not([id="ob"]):not([id="go"]):not([aria-pressed]){border-color:#d9a75a}#menu p,#menu label{color:#f6e3b8!important}#menu p{text-shadow:0 1px 2px #000,0 0 6px #1f0c03,0 0 10px #1f0c03}#menu h1,#menu h1 *{text-shadow:none!important}#menu h1{filter:drop-shadow(0 3px 0 #1f0c03) drop-shadow(0 0 8px #1f0c03)}#menu button.b2,#menu .peta button,#menu .mode button{background:#6b3a18!important;color:#fff5df!important}#menu .peta button.pilih{background:#8a5226!important;color:#ffd166!important}#jn-dock-toggle,#jn-coin-btn,.jn-pick-btn,#jn-dock-panel{background:rgba(52,25,9,.95)!important}
+
+/* bidak hidup: napas, lompat, melangkah, bereaksi */
+#board .pawn{width:7.6%!important;height:9.5%!important;margin:-8.8% 0 0 -3.8%!important}
+#board .pawn svg{animation:none}#board .pawn.on svg{transform:scale(1.12);transform-origin:50% 92%}
+#board .pawn .arah{transform-origin:32px 75px;transform:scaleX(var(--arah,1));transition:transform .15s}
+#board .pawn .tubuh{transform-origin:32px 76px;animation:lompatKecil 4.2s ease-in-out infinite}
+#board .pawn .atas{transform-origin:32px 66px;animation:napas 1.5s ease-in-out infinite}
+#board .pawn .kepala{transform-box:fill-box;transform-origin:50% 92%;animation:toleh 3s ease-in-out infinite}
+#board .pawn .kaki{transform-box:fill-box;transform-origin:50% 0}
+#board .pawn+.pawn .tubuh{animation-delay:-1.1s}#board .pawn+.pawn+.pawn .tubuh{animation-delay:-2.2s}#board .pawn+.pawn+.pawn+.pawn .tubuh{animation-delay:-3.3s}
+#board .pawn.on .tubuh{animation:giliran 1.3s ease-in-out infinite}
+#board .pawn.on .atas{animation-duration:.65s}
+#board .pawn.jalan .tubuh{animation:condong .26s ease-in-out infinite alternate}
+#board .pawn.jalan .ki{animation:langkah .26s linear infinite}#board .pawn.jalan .ka{animation:langkah .26s linear -.13s infinite}
+#board .pawn.senang .tubuh{animation:sorak .75s ease-in-out 2}#board .pawn.senang .kepala{animation:dongak .75s ease-in-out 2}
+#board .pawn.sedih .tubuh{animation:lesu 1.5s ease-in-out}#board .pawn.sedih .kepala{animation:tunduk 1.5s ease-in-out}
+.pawn .debu{position:absolute;left:50%;bottom:4%;width:120%;height:28%;margin-left:-60%;border-radius:50%;background:radial-gradient(closest-side,transparent 45%,#fff9 65%,transparent);animation:debu .4s ease-out forwards}
+@keyframes napas{50%{transform:translateY(1px) scale(1.035,.965)}}
+@keyframes toleh{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}}
+@keyframes lompatKecil{0%,68%,100%{transform:none}74%{transform:scale(1.1,.86)}82%{transform:translateY(-9px) scale(.94,1.08)}90%{transform:scale(1.08,.9)}}
+@keyframes giliran{0%,100%{transform:none}22%{transform:scale(1.14,.82)}48%{transform:translateY(-15px) rotate(-6deg) scale(.92,1.1)}62%{transform:translateY(-14px) rotate(6deg)}80%{transform:scale(1.12,.86)}}
+@keyframes condong{from{transform:rotate(3deg)}to{transform:rotate(11deg) translateY(-2px)}}
+@keyframes langkah{0%,100%{transform:none}25%{transform:translate(3px,-6px) rotate(-18deg)}50%{transform:none}75%{transform:translate(-2px,0) rotate(10deg)}}
+@keyframes sorak{0%,100%{transform:none}20%{transform:scale(1.15,.8)}50%{transform:translateY(-22px) rotate(-12deg) scale(.92,1.1)}70%{transform:translateY(-16px) rotate(12deg)}88%{transform:scale(1.12,.86)}}
+@keyframes dongak{50%{transform:translateY(-2px) rotate(-9deg)}}
+@keyframes lesu{15%,80%{transform:scale(1.08,.87) rotate(-3deg)}30%,60%{transform:scale(1.08,.87) rotate(3deg)}}
+@keyframes tunduk{15%,80%{transform:translateY(3px) rotate(13deg)}}
+@keyframes debu{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+#board .pawn .jongkok{animation:tampilJ 2.4s step-end infinite}#board .pawn .berdiri{animation:tampilB 2.4s step-end infinite}
+#board .pawn:not(.jalan):not(.senang):not(.sedih) svg.dua .tubuh{animation:ganti 2.4s ease-out infinite}
+#board .pawn.jalan .jongkok,#board .pawn.senang .jongkok{animation:none;opacity:0}#board .pawn.jalan .berdiri,#board .pawn.senang .berdiri{animation:none;opacity:1}
+#board .pawn.sedih .jongkok{animation:none;opacity:1}#board .pawn.sedih .berdiri{animation:none;opacity:0}
+@keyframes tampilJ{0%,100%{opacity:1}50%{opacity:0}}@keyframes tampilB{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes ganti{0%,100%{transform:scale(1.1,.88)}10%,44%{transform:none}50%{transform:scale(.93,1.08)}58%,92%{transform:none}}
+
+
+#board .pawn .bk0{animation:bk0 3.02s step-end infinite}@keyframes bk0{0%{opacity:1}26.49%,100%{opacity:0}}
+#board .pawn .bk1{animation:bk1 3.02s step-end infinite}@keyframes bk1{0%{opacity:0}26.49%{opacity:1}31.79%,100%{opacity:0}}
+#board .pawn .bk2{animation:bk2 3.02s step-end infinite}@keyframes bk2{0%{opacity:0}31.79%{opacity:1}37.09%,100%{opacity:0}}
+#board .pawn .bk3{animation:bk3 3.02s step-end infinite}@keyframes bk3{0%{opacity:0}37.09%{opacity:1}48.68%,100%{opacity:0}}
+#board .pawn .bk4{animation:bk4 3.02s step-end infinite}@keyframes bk4{0%{opacity:0}48.68%{opacity:1}66.89%,100%{opacity:0}}
+#board .pawn .bk5{animation:bk5 3.02s step-end infinite}@keyframes bk5{0%{opacity:0}66.89%{opacity:1}72.19%,100%{opacity:0}}
+#board .pawn .bk6{animation:bk6 3.02s step-end infinite}@keyframes bk6{0%{opacity:0}72.19%{opacity:1}80.13%,100%{opacity:0}}
+#board .pawn .bk7{animation:bk7 3.02s step-end infinite}@keyframes bk7{0%{opacity:0}80.13%{opacity:1}100%{opacity:1}}
+#board .pawn:not(.jalan):not(.senang):not(.sedih) svg.sprite .tubuh{animation:none}
+#board .pawn.jalan .bingkai{opacity:0}#board .pawn.jalan .melangkah{opacity:1}
+#board .pawn .sp.n8{animation-name:sp8;animation-timing-function:step-end;animation-iteration-count:infinite}@keyframes sp8{0%{opacity:1}12.5%,100%{opacity:0}}
+#board .pawn .sp.n12{animation-name:sp12;animation-timing-function:step-end;animation-iteration-count:infinite}@keyframes sp12{0%{opacity:1}8.333333333333334%,100%{opacity:0}}
+#board .pawn .sp.n16{animation-name:sp16;animation-timing-function:step-end;animation-iteration-count:infinite}@keyframes sp16{0%{opacity:1}6.25%,100%{opacity:0}}
+
+
+#board .pawn .sp,#board .pawn .bk{animation:none!important}
+#board .pawn .jongkok{animation:none!important;opacity:0}#board .pawn .berdiri{animation:none!important;opacity:1}
+#board .pawn:not(.jalan):not(.senang):not(.sedih) svg.dua .tubuh{animation:none!important}
+#board .pawn.aksi:not(.jalan):not(.senang):not(.sedih) .jongkok{animation:tampilJ 2.4s step-end 2!important;opacity:0}
+#board .pawn.aksi:not(.jalan):not(.senang):not(.sedih) .berdiri{animation:tampilB 2.4s step-end 2!important;opacity:1}
+#board .pawn.aksi:not(.jalan):not(.senang):not(.sedih) svg.dua .tubuh{animation:ganti 2.4s ease-out 2!important}
+/* tanpa goyang melar-mengerut pada sprite */
+#board .pawn:not(.jalan) svg.sprite .tubuh,#board .pawn:not(.jalan) svg.sprite .atas,#board .pawn:not(.jalan) svg.sprite .kepala{animation:none!important}
+#board .pawn.on svg{filter:none!important}#board .pawn.on svg ellipse[rx="17"]{fill:rgba(255,209,102,.75);stroke:#fff;stroke-width:2}
